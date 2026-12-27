@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Westgate Used Parts — Inventory</title>
+  <style>
+    :root {
+      --orange: #ff6a00;
+      --orange-hover: #ff8533;
+      --bg: #0f0f0f;
+      --surface: #1a1a1a;
+      --border: #2e2e2e;
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .call-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--orange);
+      color: #000;
+      padding: 12px 16px;
+      text-align: center;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.55);
+    }
+
+    .call-bar a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #000;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: 0.3px;
+    }
+
+    .call-bar .sub {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-top: 2px;
+      opacity: 0.85;
+    }
+
+    header {
+      background: #141414;
+      border-bottom: 2px solid var(--orange);
+      padding: 20px 16px 18px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    header h1 span { color: var(--orange); }
+
+    .yard-meta {
+      margin-top: 6px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-call-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange);
+      color: #000;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    .btn-call-hero:hover { background: var(--orange-hover); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid var(--orange);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 11px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    .btn-outline:hover { background: rgba(255, 106, 0, 0.14); }
+
+    main {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .sample-banner {
+      background: #1d160f;
+      border: 1px solid #593214;
+      color: #f3c196;
+      font-size: 0.84rem;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--orange); }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .chip {
+      flex: 0 0 auto;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip.active,
+    .chip:hover {
+      background: var(--orange);
+      color: #000;
+      border-color: var(--orange);
+    }
+
+    .results-count {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 560px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 880px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1120px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--orange);
+      transform: translateY(-2px);
+    }
+
+    .thumb {
+      position: relative;
+      height: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #22160c 0%, #151515 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .thumb svg {
+      width: 56px;
+      height: 56px;
+      stroke: var(--orange);
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(0, 0, 0, 0.78);
+      color: var(--orange);
+      border: 1px solid rgba(255, 106, 0, 0.5);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .stock-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(0, 0, 0, 0.75);
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 5px;
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .vehicle {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--orange);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .part-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    .part-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .price {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .btn-call {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--orange);
+      color: #000;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 10px 18px;
+      border-radius: 7px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-call:hover { background: var(--orange-hover); }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      color: var(--muted);
+    }
+
+    .empty-state strong { color: var(--text); }
+
+    footer {
+      margin-top: 32px;
+      border-top: 1px solid var(--border);
+      padding: 20px 16px 32px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--orange);
+      text-decoration: none;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="call-bar">
+    <a href="tel:3183253284" aria-label="Call Westgate Used Parts at 318-325-3284">
+      &#9742; CALL THE COUNTER: (318) 325-3284
+    </a>
+    <span class="sub">West Monroe, LA &bull; Mon&ndash;Fri 8:00 AM &ndash; 5:30 PM &bull; Daily Shipping</span>
+  </div>
+
+  <header>
+    <h1>Westgate <span>Used Parts</span></h1>
+    <p class="yard-meta">141 Blazer Lane, West Monroe, LA 71292 &bull; Family Owned Since 1983</p>
+    <div class="header-actions">
+      <a class="btn-call-hero" href="tel:3183253284">&#9742; Tap to Call (318) 325-3284</a>
+      <a class="btn-outline" href="http://search9092.used-auto-parts.biz/inventory/retail.htm" target="_blank" rel="noopener noreferrer">Full Live Car-Part Search &rarr;</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="sample-banner">
+      <strong>Mockup Preview:</strong> Sample placeholder parts and example prices shown below. Call <strong>(318) 325-3284</strong> for live yard availability.
+    </div>
+
+    <div class="controls">
+      <input
+        id="searchInput"
+        class="search-input"
+        type="search"
+        placeholder="Filter by year, make, model, or part (e.g. Silverado, alternator, 2018)..."
+        aria-label="Filter parts inventory"
+      >
+      <div class="chips" role="tablist" aria-label="Part categories">
+        <button class="chip active" data-cat="all">All Parts</button>
+        <button class="chip" data-cat="Engine">Engines &amp; Drivetrain</button>
+        <button class="chip" data-cat="Electrical">Electrical</button>
+        <button class="chip" data-cat="Body">Body &amp; Lighting</button>
+        <button class="chip" data-cat="Suspension">Suspension &amp; Wheels</button>
+      </div>
+    </div>
+
+    <div id="resultsCount" class="results-count">Showing 14 sample parts</div>
+
+    <section id="partsGrid" class="grid" aria-label="Salvaged parts gallery"></section>
+
+    <div id="emptyState" class="empty-state">
+      No sample parts match that filter. <strong>Call the counter at (318) 325-3284</strong> — we stock thousands of parts not listed here.
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>Westgate Used Parts</strong> &bull; 141 Blazer Lane, West Monroe, LA 71292</p>
+    <p style="margin-top:6px;">
+      Parts Counter: <a href="tel:3183253284">(318) 325-3284</a> &bull;
+      Used Car Lot: <a href="tel:3186547088">(318) 654-7088</a> &bull;
+      <a href="/">Home</a>
+    </p>
+  </footer>
+
+  <script src="inventory.js" defer></script>
+</body>
+</html>
