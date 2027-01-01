@@ -9,7 +9,9 @@
   body { font-family: Arial, sans-serif; background: #111; color: #fff; }
   header { background: #ff6a00; padding: 20px; text-align: center; }
   header h1 { font-size: 2rem; color: #000; }
-  .h1-emblem { height: 3.2em; width: auto; vertical-align: middle; margin: 0 0.2em; }
+  .hl-top { display: block; font-size: clamp(2.6rem, 11vw, 4rem); font-weight: 900; letter-spacing: 0.08em; line-height: 1; }
+  .h1-emblem { display: block; height: clamp(6rem, 28vw, 9rem); width: auto; margin: 0.25em auto; }
+  .hl-bottom { display: block; font-size: clamp(1.3rem, 5.5vw, 1.8rem); font-weight: 700; letter-spacing: 0.04em; }
   main { max-width: 800px; margin: 40px auto; padding: 0 20px; }
   .card { background: #1a1a1a; border: 2px solid #ff6a00; border-radius: 8px; padding: 24px; margin-bottom: 20px; }
   .card h2 { color: #ff6a00; margin-bottom: 12px; }
@@ -29,7 +31,7 @@
 </head>
 <body>
 <header>
-  <h1>WESTGATE USED <img class="h1-emblem" src="images/engine-emblem-black.png" alt="Westgate engine emblem"> PARTS & CARS</h1>
+  <h1><span class="hl-top">WESTGATE</span><img class="h1-emblem" src="images/engine-emblem-black.png" alt="Westgate engine emblem"><span class="hl-bottom">USED PARTS & CARS</span></h1>
 </header>
 <main>
   <div class="holiday-banner">
