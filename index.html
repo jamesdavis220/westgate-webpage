@@ -9,7 +9,7 @@
   body { font-family: Arial, sans-serif; background: #111; color: #fff; }
   header { background: #ff6a00; padding: 20px; text-align: center; }
   header h1 { font-size: 2rem; color: #000; }
-  .hl-top { display: block; font-size: clamp(2.6rem, 11vw, 4rem); font-weight: 900; letter-spacing: 0.08em; line-height: 1; }
+  .hl-arc { display: block; width: min(92vw, 560px); height: auto; margin: 0 auto -0.4em; overflow: visible; }
   .h1-emblem { display: block; height: clamp(6rem, 28vw, 9rem); width: auto; margin: 0.25em auto; }
   .hl-bottom { display: block; font-size: clamp(1.3rem, 5.5vw, 1.8rem); font-weight: 700; letter-spacing: 0.04em; }
   main { max-width: 800px; margin: 40px auto; padding: 0 20px; }
@@ -31,7 +31,7 @@
 </head>
 <body>
 <header>
-  <h1><span class="hl-top">WESTGATE</span><img class="h1-emblem" src="images/engine-emblem-black.png" alt="Westgate engine emblem"><span class="hl-bottom">USED PARTS & CARS</span></h1>
+  <h1><svg class="hl-arc" viewBox="0 20 600 165" role="img" aria-label="WESTGATE"><path id="wg-arc" d="M 50 170 A 450 450 0 0 1 550 170" fill="none"/><text font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="74" fill="#000" letter-spacing="6"><textPath href="#wg-arc" startOffset="50%" text-anchor="middle">WESTGATE</textPath></text></svg><img class="h1-emblem" src="images/engine-emblem-black.png" alt="Westgate engine emblem"><span class="hl-bottom">USED PARTS & CARS</span></h1>
 </header>
 <main>
   <div class="holiday-banner">
